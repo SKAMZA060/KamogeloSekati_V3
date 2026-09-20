@@ -1998,40 +1998,43 @@
           <div class="proj-img-wrap">
             <div class="img-placeholder pos">
               <div class="img-placeholder-icon">🖥</div>
-              <div class="img-placeholder-text">Add image: /ProjectImages/prj1/MainView.PNG</div>
+              <div class="img-placeholder-text">Loading product preview…</div>
             </div>
-            <img src="./ProjectImages/MainView.PNG" alt="Retail POS System Interface" loading="lazy"
+            <img src="./ProjectImages/mainView3.png"
+              alt="SpazaPOS point-of-sale dashboard for wholesalers and retail shops" loading="lazy"
               onerror="this.style.display='none'"
               onload="this.classList.add('loaded');this.previousElementSibling.style.display='none'">
-            <div class="img-overlay-badge">Full-Stack · Java</div>
+            <div class="img-overlay-badge">Live Product · POS</div>
           </div>
           <div class="proj-body">
             <div>
-              <div class="proj-badge">Retail · POS</div>
-              <div class="proj-title">Retail POS System</div>
-              <p class="proj-desc">A comprehensive Point of Sale platform built with Java Spring Boot backend and a
-                modern web frontend. Features real-time inventory management, receipt printing, and advanced sales
-                analytics for enterprise retail environments.</p>
+              <div class="proj-badge">Spaza · Retail · POS</div>
+              <div class="proj-title">SpazaPOS</div>
+              <p class="proj-desc">A real-world retail operating system built for wholesalers, spaza shops, and small
+                businesses. It combines a Java Spring Boot backend, a responsive web interface, desktop POS workflows,
+                Android app support, and PayFast payment integration for seamless sales, inventory, and checkout
+                management.</p>
               <div class="feat-label">Key Features</div>
               <div class="features">
-                <span class="feat">Real-time Inventory</span>
-                <span class="feat">Receipt Printing</span>
-                <span class="feat">Sales Analytics</span>
-                <span class="feat">Multi-user Support</span>
-                <span class="feat">Role-based Access</span>
-                <span class="feat">Live Updates</span>
+                <span class="feat">Barcode Checkout</span>
+                <span class="feat">Inventory Control</span>
+                <span class="feat">PayFast Payments</span>
+                <span class="feat">Desktop POS</span>
+                <span class="feat">Android Sync</span>
+                <span class="feat">Supplier & Stock Tracking</span>
               </div>
               <div class="tech-row">
                 <span class="t-tag java">Java</span>
-                <span class="t-tag db">MySQL</span>
-                <span class="t-tag kafka">Kafka</span>
                 <span class="t-tag spring">Spring Boot</span>
+                <span class="t-tag db">HTML</span>
+                <span class="t-tag db">CSS</span>
+                <span class="t-tag kafka">PayFast</span>
+                <span class="t-tag kafka">Android</span>
               </div>
             </div>
             <div class="proj-actions">
-              <a class="p-btn primary" href="https://github.com/SKAMZA060/SekatiFoodService.git" target="_blank"
-                rel="noopener">GitHub
-                →</a>
+              <a class="p-btn primary" href="https://myspazapos.co.za" target="_blank" rel="noopener noreferrer">Visit
+                Live Site →</a>
             </div>
           </div>
         </div>
@@ -2243,7 +2246,8 @@
             <h3>Start Your Project</h3>
             <p>Fill out the form and I'll get back to you quickly.</p>
           </div>
-          <form id="contactForm" novalidate>
+          <form id="contactForm" method="post" action="https://myspazapos.co.za/contact" target="contactSubmissionFrame"
+            novalidate>
             <input type="checkbox" name="botcheck" style="display:none!important" tabindex="-1" autocomplete="off">
             <div class="f-row">
               <div class="form-group">
@@ -2270,16 +2274,6 @@
               </div>
             </div>
             <div class="form-group">
-              <label for="companySize">Company Size</label>
-              <select id="companySize" name="companySize">
-                <option value="" disabled selected>Select company size</option>
-                <option value="1-10">1–10 employees</option>
-                <option value="11-50">11–50 employees</option>
-                <option value="51-200">51–200 employees</option>
-                <option value="200+">200+ employees</option>
-              </select>
-            </div>
-            <div class="form-group">
               <label for="message">Project Details *</label>
               <textarea id="message" name="message" rows="4" placeholder="Describe your project requirements…"
                 required></textarea>
@@ -2290,6 +2284,7 @@
               <span class="loading-spinner"><span class="spinner"></span>Sending…</span>
             </button>
           </form>
+          <iframe name="contactSubmissionFrame" title="Contact form submission" hidden></iframe>
           <div class="success-message" id="successMessage">
             <div class="success-icon">✅</div>
             <h4>Message Sent!</h4>
@@ -2328,9 +2323,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- EmailJS SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -2376,18 +2368,12 @@
         });
       });
 
-      // ── EMAILJS FORM ────────────────────────────────────
+      // ── CONTACT FORM ───────────────────────────────────
       const contactForm = document.getElementById('contactForm');
       const successMsg = document.getElementById('successMessage');
       const submitBtn = document.getElementById('submitBtn');
       const buttonText = submitBtn.querySelector('.button-text');
       const loadingSpinner = submitBtn.querySelector('.loading-spinner');
-
-      const EMAILJS_PUBLIC_KEY = 'DsqVk6AZQsXy84oyo';
-      const EMAILJS_SERVICE_ID = 'service_nictylk';
-      const EMAILJS_TEMPLATE_ID = 'template_g50q7cs';
-
-      if (typeof emailjs !== 'undefined') emailjs.init(EMAILJS_PUBLIC_KEY);
 
       const patterns = {
         firstName: /^[A-Za-z]{2,30}$/,
@@ -2441,10 +2427,9 @@
       function formatName(n) { return n.trim().charAt(0).toUpperCase() + n.trim().slice(1).toLowerCase(); }
 
       // Real-time validation
-      contactForm.querySelectorAll('input,textarea,select').forEach(input => {
+      contactForm.querySelectorAll('input,textarea').forEach(input => {
         input.addEventListener('blur', () => validateField(input));
         input.addEventListener('input', () => clearError(input));
-        if (input.tagName === 'SELECT') input.addEventListener('change', () => validateField(input));
       });
 
       // Phone formatting
@@ -2460,32 +2445,15 @@
       }
 
       // Submit
-      contactForm.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        if (!validateForm()) return;
-        showLoading();
-
-        const params = {
-          firstName: formatName(document.getElementById('firstName').value),
-          lastName: formatName(document.getElementById('lastName').value),
-          email: document.getElementById('email').value.trim(),
-          phone: document.getElementById('phone').value.trim(),
-          companySize: document.getElementById('companySize').value ? document.getElementById('companySize').value + ' employees' : 'Not specified',
-          message: document.getElementById('message').value.trim(),
-          timestamp: new Date().toLocaleString('en-ZA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' })
-        };
-
-        try {
-          if (typeof emailjs === 'undefined') throw new Error('EmailJS not loaded');
-          const res = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params);
-          if (res.status === 200 || res.status === 201) { showSuccess(); contactForm.reset(); }
-          else throw new Error('Send failed: ' + res.status);
-        } catch (err) {
-          console.error('EmailJS error:', err);
-          alert('Sorry, there was a problem sending your message. Please email me directly at kamogelosekati16@gmail.com');
-        } finally {
-          hideLoading();
+      contactForm.addEventListener('submit', function (e) {
+        if (!validateForm()) {
+          e.preventDefault();
+          return;
         }
+        showLoading();
+        showSuccess();
+        contactForm.reset();
+        hideLoading();
       });
     });
   </script>
