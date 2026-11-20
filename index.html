@@ -4,7 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Kamogelo Sekati — Java systems developer. I build MySpazaPOS end to end: a Spring Boot SaaS hub, Java Swing desktop terminals and an Android till.">
+  <meta name="theme-color" content="#07090f">
   <title>Kamogelo Sekati — Java Systems Developer</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
@@ -44,6 +49,19 @@
       overflow-x: hidden;
       font-size: 16px;
       line-height: 1.6
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      z-index: 200;
+      pointer-events: none
     }
 
     nav {
@@ -596,7 +614,7 @@
 
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 1.25rem;
       margin-top: 3rem
     }
@@ -1748,16 +1766,1480 @@
         grid-template-columns: 1fr
       }
     }
+
+    /* ============================================================
+       PRODUCT SUITE SHOWCASE
+       ============================================================ */
+    section {
+      scroll-margin-top: 84px
+    }
+
+    .projects-section,
+    .arch-section {
+      position: relative;
+      overflow: hidden
+    }
+
+    .arch-section {
+      background: var(--surface)
+    }
+
+    .projects-section::before,
+    .arch-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 15%, transparent 72%);
+      mask-image: radial-gradient(ellipse at 50% 0%, #000 15%, transparent 72%);
+      pointer-events: none;
+      opacity: .55
+    }
+
+    .projects-section>.sec-inner,
+    .arch-section>.sec-inner {
+      position: relative;
+      z-index: 1
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      flex-wrap: wrap
+    }
+
+    .section-head .sec-sub {
+      max-width: 680px
+    }
+
+    .suite-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 2.5rem
+    }
+
+    .suite-item {
+      background: var(--surface);
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: .15rem
+    }
+
+    .suite-k {
+      font-family: var(--mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1
+    }
+
+    .suite-v {
+      font-size: .66rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      font-family: var(--mono)
+    }
+
+    /* Featured showcase */
+    .showcase {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 2.25rem;
+      background: linear-gradient(150deg, #0d1018 0%, #090b11 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden
+    }
+
+    .showcase::before {
+      content: '';
+      position: absolute;
+      top: -35%;
+      right: -15%;
+      width: 60%;
+      height: 80%;
+      background: radial-gradient(ellipse, rgba(109, 179, 63, 0.12) 0%, transparent 70%);
+      pointer-events: none
+    }
+
+    .showcase-visual {
+      position: relative;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center
+    }
+
+    .browser-frame {
+      background: #0a0d13;
+      border: 1px solid var(--border2);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 34px 70px -34px rgba(0, 0, 0, .95);
+      position: relative;
+      transform-style: preserve-3d;
+      transition: box-shadow .3s, border-color .3s
+    }
+
+    .browser-frame:hover {
+      border-color: rgba(109, 179, 63, .38);
+      box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 1)
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      padding: .6rem .8rem;
+      border-bottom: 1px solid var(--border);
+      background: #0c1017
+    }
+
+    .b-dots {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0
+    }
+
+    .b-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%
+    }
+
+    .b-dot.r {
+      background: #ff5f57
+    }
+
+    .b-dot.y {
+      background: #febc2e
+    }
+
+    .b-dot.g {
+      background: #28c840
+    }
+
+    .browser-url {
+      font-family: var(--mono);
+      font-size: .6rem;
+      color: var(--muted2);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: .2rem .55rem;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .b-live {
+      font-family: var(--mono);
+      font-size: .55rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: #8fe36a;
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      flex-shrink: 0
+    }
+
+    .b-live i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #8fe36a;
+      box-shadow: 0 0 0 3px rgba(143, 227, 106, .12)
+    }
+
+    .gallery {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #06080c;
+      overflow: hidden
+    }
+
+    .gallery img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      display: block;
+      opacity: 0;
+      transform: scale(1.025);
+      transition: opacity .5s ease, transform .7s cubic-bezier(.22, .61, .36, 1);
+      cursor: zoom-in
+    }
+
+    .gallery img.is-active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2
+    }
+
+    .gallery img:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px
+    }
+
+    .gallery--desktop {
+      aspect-ratio: 16 / 9
+    }
+
+    .gallery--phone {
+      aspect-ratio: 9 / 16
+    }
+
+    .gallery--phone img {
+      object-position: top center
+    }
+
+    .gallery-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
+      gap: .4rem;
+      margin-top: .75rem;
+      position: relative;
+      z-index: 3
+    }
+
+    .gallery-tab {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted2);
+      padding: .44rem .55rem;
+      border-radius: 5px;
+      font-family: var(--font);
+      font-size: .65rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      text-align: left;
+      line-height: 1.2
+    }
+
+    .gallery-tab:hover {
+      border-color: var(--border2);
+      color: var(--text)
+    }
+
+    .gallery-tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px
+    }
+
+    .gallery-tab.is-active {
+      background: rgba(109, 179, 63, .1);
+      border-color: rgba(109, 179, 63, .38);
+      color: #a8ec7f
+    }
+
+    .visual-note {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      margin-top: .65rem;
+      font-family: var(--mono);
+      font-size: .56rem;
+      color: var(--muted);
+      letter-spacing: .03em
+    }
+
+    .visual-note::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0
+    }
+
+    .gt-num {
+      font-family: var(--mono);
+      font-size: .55rem;
+      opacity: .6;
+      flex-shrink: 0
+    }
+
+    .float-stat {
+      position: absolute;
+      z-index: 4;
+      background: rgba(9, 12, 18, .92);
+      border: 1px solid var(--border2);
+      backdrop-filter: blur(12px);
+      border-radius: 8px;
+      padding: .55rem .75rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 30px -18px #000;
+      animation: floaty 6s ease-in-out infinite
+    }
+
+    .float-stat .fs-val {
+      font-family: var(--mono);
+      font-size: .95rem;
+      font-weight: 700;
+      color: #a8ec7f;
+      line-height: 1
+    }
+
+    .float-stat .fs-lbl {
+      font-size: .55rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-top: .18rem
+    }
+
+    .fs-1 {
+      top: 3.3rem;
+      right: -1.1rem
+    }
+
+    .fs-2 {
+      top: 58%;
+      bottom: auto;
+      left: -1.1rem;
+      animation-delay: -3s
+    }
+
+    @keyframes floaty {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-7px)
+      }
+    }
+
+    .showcase-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0
+    }
+
+    .show-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      flex-wrap: wrap;
+      margin-bottom: .8rem
+    }
+
+    .show-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      background: rgba(109, 179, 63, .09);
+      border: 1px solid rgba(109, 179, 63, .25);
+      color: #a8ec7f;
+      padding: .22rem .65rem;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase
+    }
+
+    .show-status {
+      font-family: var(--mono);
+      font-size: .6rem;
+      color: #8fe36a;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      text-transform: uppercase;
+      letter-spacing: .06em
+    }
+
+    .show-status i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #8fe36a;
+      box-shadow: 0 0 0 4px rgba(143, 227, 106, .12);
+      animation: pulse 2s infinite
+    }
+
+    .show-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-bottom: .5rem
+    }
+
+    .show-lede {
+      font-size: .82rem;
+      color: var(--muted2);
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 1rem
+    }
+
+    .show-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .45rem;
+      margin-bottom: 1.15rem
+    }
+
+    .sm-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: .55rem .5rem;
+      text-align: center
+    }
+
+    .sm-val {
+      font-family: var(--mono);
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1
+    }
+
+    .sm-lbl {
+      font-size: .54rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-top: .2rem
+    }
+
+    .show-features {
+      display: grid;
+      gap: .55rem;
+      margin-bottom: 1rem
+    }
+
+    .show-feature {
+      display: flex;
+      gap: .6rem;
+      align-items: flex-start
+    }
+
+    .sf-ico {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background: rgba(231, 111, 39, .1);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .6rem;
+      flex-shrink: 0;
+      margin-top: .1rem
+    }
+
+    .show-feature strong {
+      display: block;
+      font-size: .73rem;
+      font-weight: 600;
+      margin-bottom: .05rem
+    }
+
+    .show-feature p {
+      font-size: .68rem;
+      color: var(--muted2);
+      line-height: 1.5;
+      font-weight: 300
+    }
+
+    .show-actions {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-top: .2rem
+    }
+
+    /* Project cards */
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem
+    }
+
+    .proj-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: border-color .25s, transform .25s, box-shadow .25s
+    }
+
+    .proj-panel:hover {
+      border-color: var(--border2);
+      transform: translateY(-3px);
+      box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .9)
+    }
+
+    .proj-panel--wide {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      align-items: center
+    }
+
+    .pp-visual {
+      padding: 1.25rem 1.25rem 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(231, 111, 39, .06), transparent 70%);
+      min-width: 0
+    }
+
+    .proj-panel--wide .pp-visual {
+      padding: 1.5rem
+    }
+
+    .pp-visual--kotahub {
+      background: radial-gradient(ellipse at 50% 0%, rgba(220, 38, 38, .09), transparent 70%)
+    }
+
+    .pp-visual--android {
+      background: radial-gradient(ellipse at 50% 20%, rgba(61, 220, 132, .07), transparent 70%)
+    }
+
+    .desktop-frame {
+      background: #0a0d13;
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 24px 45px -28px #000;
+      position: relative;
+      transform-style: preserve-3d
+    }
+
+    .desktop-frame--wide .gallery {
+      aspect-ratio: 16 / 9
+    }
+
+    .pp-body {
+      padding: 1.2rem 1.4rem 1.4rem
+    }
+
+    .proj-panel--wide .pp-body {
+      padding: 1.5rem 1.75rem 1.5rem 1.25rem
+    }
+
+    .pp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      background: rgba(121, 184, 255, .07);
+      border: 1px solid rgba(121, 184, 255, .18);
+      color: #8cc6ff;
+      padding: .2rem .55rem;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: .57rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      margin-bottom: .55rem
+    }
+
+    .pp-tag.red {
+      background: rgba(248, 113, 113, .07);
+      border-color: rgba(248, 113, 113, .2);
+      color: #fca5a5
+    }
+
+    .pp-tag.green {
+      background: rgba(109, 179, 63, .08);
+      border-color: rgba(109, 179, 63, .22);
+      color: #a8ec7f
+    }
+
+    .pp-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      margin-bottom: .4rem
+    }
+
+    .pp-desc {
+      font-size: .77rem;
+      color: var(--muted2);
+      line-height: 1.65;
+      font-weight: 300;
+      margin-bottom: .85rem
+    }
+
+    .pp-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .25rem .9rem;
+      margin-bottom: .9rem
+    }
+
+    .pp-feature {
+      font-size: .68rem;
+      color: var(--muted2);
+      line-height: 1.45;
+      display: flex;
+      gap: .35rem;
+      align-items: flex-start
+    }
+
+    .pp-feature::before {
+      content: '▹';
+      color: var(--green);
+      font-family: var(--mono);
+      font-size: .62rem;
+      flex-shrink: 0;
+      margin-top: .02rem
+    }
+
+    .pp-actions {
+      display: flex;
+      gap: .45rem;
+      flex-wrap: wrap;
+      margin-top: .9rem
+    }
+
+    .mini-tabs {
+      display: flex;
+      gap: .35rem;
+      margin-top: .6rem;
+      flex-wrap: wrap
+    }
+
+    .pp-caption {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      margin-top: .6rem;
+      min-height: 25px;
+      font-family: var(--mono);
+      font-size: .58rem;
+      color: var(--muted);
+      letter-spacing: .03em
+    }
+
+    .pp-caption::before {
+      content: '●';
+      color: #f87171;
+      font-size: .45rem
+    }
+
+    .mini-tab {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted2);
+      border-radius: 4px;
+      padding: .28rem .55rem;
+      font-family: var(--mono);
+      font-size: .58rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .mini-tab:hover {
+      color: var(--text);
+      border-color: var(--border2)
+    }
+
+    .mini-tab.is-active {
+      background: rgba(121, 184, 255, .1);
+      border-color: rgba(121, 184, 255, .3);
+      color: #8cc6ff
+    }
+
+    .mini-tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px
+    }
+
+    /* Android phone */
+    .phone-stage {
+      display: flex;
+      gap: 1.1rem;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1.25rem .25rem;
+      min-width: 0
+    }
+
+    .phone {
+      width: 220px;
+      flex-shrink: 0;
+      aspect-ratio: 9 / 19;
+      border: 8px solid #191e27;
+      border-radius: 30px;
+      background: #000;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 28px 55px -25px #000, 0 0 0 1px rgba(255, 255, 255, .05);
+      transform-style: preserve-3d
+    }
+
+    .phone::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34%;
+      height: 15px;
+      background: #191e27;
+      border-radius: 0 0 10px 10px;
+      z-index: 5;
+      pointer-events: none
+    }
+
+    .phone .gallery {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+      border-radius: 22px
+    }
+
+    .phone .gallery img {
+      object-position: top center
+    }
+
+    .phone-thumbs {
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+      min-width: 0
+    }
+
+    .phone-thumb {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted2);
+      border-radius: 5px;
+      padding: .4rem .6rem;
+      font-family: var(--mono);
+      font-size: .57rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all .2s;
+      white-space: nowrap
+    }
+
+    .phone-thumb:hover {
+      color: var(--text);
+      border-color: var(--border2)
+    }
+
+    .phone-thumb.is-active {
+      background: rgba(61, 220, 132, .1);
+      border-color: rgba(61, 220, 132, .32);
+      color: #7bf0ac
+    }
+
+    .phone-thumb:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px
+    }
+
+    /* Craft strip */
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem
+    }
+
+    .craft-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .25s, transform .25s
+    }
+
+    .craft-card:hover {
+      border-color: var(--border2);
+      transform: translateY(-2px)
+    }
+
+    .craft-card .cc-tag {
+      font-family: var(--mono);
+      font-size: .55rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .45rem;
+      display: block
+    }
+
+    .craft-card h4 {
+      font-size: .82rem;
+      font-weight: 700;
+      margin-bottom: .3rem
+    }
+
+    .craft-card p {
+      font-size: .7rem;
+      color: var(--muted2);
+      line-height: 1.55;
+      font-weight: 300;
+      margin-bottom: .7rem
+    }
+
+    /* Tech tag additions */
+    .t-tag.wa {
+      background: rgba(37, 211, 102, .08);
+      color: #4ade80;
+      border: 1px solid rgba(37, 211, 102, .22)
+    }
+
+    .t-tag.pay {
+      background: rgba(250, 204, 21, .07);
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, .18)
+    }
+
+    .t-tag.android {
+      background: rgba(61, 220, 132, .08);
+      color: #3ddc84;
+      border: 1px solid rgba(61, 220, 132, .2)
+    }
+
+    /* ============================================================
+       ARCHITECTURE
+       ============================================================ */
+    .arch-block {
+      margin-top: 2.5rem;
+      background: linear-gradient(160deg, #0b0e15, #080a10);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.25rem;
+      position: relative;
+      overflow: hidden
+    }
+
+    .arch-block::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 55%, rgba(109, 179, 63, .07), transparent 62%);
+      pointer-events: none
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      position: relative;
+      z-index: 1
+    }
+
+    .arch-lane {
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+      min-width: 0
+    }
+
+    .lane-label {
+      font-family: var(--mono);
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .2rem
+    }
+
+    .arch-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: .6rem .75rem;
+      font-size: .72rem;
+      font-weight: 600;
+      transition: border-color .2s, transform .2s
+    }
+
+    .arch-chip span {
+      display: block;
+      font-family: var(--mono);
+      font-size: .56rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: .15rem;
+      letter-spacing: .02em
+    }
+
+    .arch-chip:hover {
+      border-color: rgba(231, 111, 39, .45);
+      transform: translateX(3px)
+    }
+
+    .arch-lane.right .arch-chip:hover {
+      transform: translateX(-3px);
+      border-color: rgba(109, 179, 63, .45)
+    }
+
+    .arch-hub {
+      position: relative;
+      text-align: center;
+      padding: 1.5rem 1.35rem;
+      border: 1px solid rgba(109, 179, 63, .35);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(109, 179, 63, .16), transparent 70%),
+        var(--surface);
+      border-radius: 14px;
+      min-width: 238px;
+      box-shadow: 0 0 60px -18px rgba(109, 179, 63, .35)
+    }
+
+    .arch-hub::before,
+    .arch-hub::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 2.4rem;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, rgba(109, 179, 63, .8) 0 6px, transparent 6px 12px);
+      animation: dashMove .8s linear infinite
+    }
+
+    .arch-hub::before {
+      right: 100%
+    }
+
+    .arch-hub::after {
+      left: 100%
+    }
+
+    @keyframes dashMove {
+      to {
+        background-position: 24px 0
+      }
+    }
+
+    .hub-eyebrow {
+      font-family: var(--mono);
+      font-size: .55rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #a8ec7f;
+      margin-bottom: .35rem
+    }
+
+    .hub-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      margin-bottom: .15rem
+    }
+
+    .hub-sub {
+      font-family: var(--mono);
+      font-size: .58rem;
+      color: var(--muted2);
+      margin-bottom: .7rem
+    }
+
+    .hub-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .3rem
+    }
+
+    .hub-tag {
+      font-family: var(--mono);
+      font-size: .52rem;
+      color: #a8ec7f;
+      border: 1px solid rgba(109, 179, 63, .25);
+      background: rgba(109, 179, 63, .07);
+      border-radius: 3px;
+      padding: .15rem .35rem
+    }
+
+    .arch-security {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .35rem;
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 1
+    }
+
+    .arch-sec-pill {
+      font-family: var(--mono);
+      font-size: .56rem;
+      font-weight: 600;
+      color: var(--muted2);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 20px;
+      padding: .28rem .6rem
+    }
+
+    .arch-sec-pill::before {
+      content: '✓';
+      color: var(--green);
+      margin-right: .3rem;
+      font-size: .55rem
+    }
+
+    /* Capability cards */
+    .cap-head {
+      margin-top: 3rem;
+      max-width: 700px
+    }
+
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem
+    }
+
+    .cap-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .25s, transform .25s
+    }
+
+    .cap-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(231, 111, 39, .08), transparent 60%);
+      opacity: 0;
+      transition: opacity .25s;
+      pointer-events: none
+    }
+
+    .cap-card:hover {
+      border-color: var(--border2);
+      transform: translateY(-2px)
+    }
+
+    .cap-card:hover::before {
+      opacity: 1
+    }
+
+    .cap-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(231, 111, 39, .1);
+      color: var(--accent);
+      font-size: .75rem;
+      margin-bottom: .65rem
+    }
+
+    .cap-card h4 {
+      font-size: .8rem;
+      font-weight: 700;
+      margin-bottom: .25rem
+    }
+
+    .cap-card p {
+      font-size: .69rem;
+      color: var(--muted2);
+      line-height: 1.6;
+      font-weight: 300
+    }
+
+    /* Marquee */
+    .tech-marquee {
+      margin-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+      padding: .85rem 0;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: .5rem;
+      width: max-content;
+      animation: marquee 38s linear infinite
+    }
+
+    .tech-marquee:hover .marquee-track {
+      animation-play-state: paused
+    }
+
+    .mq-pill {
+      font-family: var(--mono);
+      font-size: .6rem;
+      font-weight: 600;
+      color: var(--muted2);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 20px;
+      padding: .3rem .7rem;
+      white-space: nowrap
+    }
+
+    .mq-pill.accent {
+      color: var(--accent);
+      border-color: rgba(231, 111, 39, .22)
+    }
+
+    .mq-pill.green {
+      color: #a8ec7f;
+      border-color: rgba(109, 179, 63, .22)
+    }
+
+    @keyframes marquee {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* ============================================================
+       MOTION
+       ============================================================ */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition:
+        opacity .75s cubic-bezier(.22, .61, .36, 1),
+        transform .75s cubic-bezier(.22, .61, .36, 1)
+    }
+
+    .js .reveal.in {
+      opacity: 1;
+      transform: none
+    }
+
+    .js .skills-grid .bar-fill {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 1.1s cubic-bezier(.22, .61, .36, 1)
+    }
+
+    .js .skills-grid.in .bar-fill {
+      transform: scaleX(1)
+    }
+
+    .bar-fill {
+      will-change: transform
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background: rgba(3, 5, 9, .94);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s, visibility .25s
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible
+    }
+
+    .lightbox figure {
+      max-width: min(1240px, 94vw);
+      max-height: 90vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .75rem;
+      transform: scale(.97);
+      transition: transform .25s
+    }
+
+    .lightbox.open figure {
+      transform: scale(1)
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 10px;
+      border: 1px solid var(--border2);
+      box-shadow: 0 40px 90px -20px rgba(0, 0, 0, .85);
+      display: block
+    }
+
+    .lightbox figcaption {
+      font-family: var(--mono);
+      font-size: .68rem;
+      color: var(--muted2);
+      text-align: center;
+      line-height: 1.5
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border2);
+      background: rgba(13, 16, 24, .9);
+      color: var(--text);
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .2s
+    }
+
+    .lb-close:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    .lb-close:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px
+    }
+
+    body.no-scroll {
+      overflow: hidden
+    }
+
+    @media print {
+      nav {
+        position: static
+      }
+
+      .js .reveal {
+        opacity: 1;
+        transform: none
+      }
+
+      .js .skills-grid .bar-fill {
+        transform: scaleX(1)
+      }
+
+      .float-stat,
+      .tech-marquee,
+      .lightbox {
+        display: none !important
+      }
+
+      .gallery img {
+        position: static;
+        opacity: 1;
+        transform: none;
+        height: auto;
+        margin-bottom: .5rem
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important
+      }
+
+      .js .reveal {
+        opacity: 1;
+        transform: none
+      }
+
+      .js .skills-grid .bar-fill {
+        transform: scaleX(1)
+      }
+    }
+
+    @media(max-width:1080px) {
+      .showcase {
+        grid-template-columns: 1fr
+      }
+
+      .float-stat {
+        display: none
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr
+      }
+
+      .proj-panel--wide {
+        grid-template-columns: 1fr
+      }
+
+      .proj-panel--wide .pp-body {
+        padding: 1.2rem 1.4rem 1.4rem
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:900px) {
+      .suite-strip {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .arch-grid {
+        grid-template-columns: 1fr;
+        gap: 1.1rem
+      }
+
+      .arch-hub {
+        order: -1
+      }
+
+      .arch-hub::before,
+      .arch-hub::after {
+        display: none
+      }
+
+      .arch-lane {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .5rem
+      }
+
+      .lane-label {
+        grid-column: 1 / -1;
+        margin-bottom: 0
+      }
+
+      .craft-grid {
+        grid-template-columns: 1fr
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:620px) {
+      .suite-strip {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .showcase {
+        padding: 1rem;
+        gap: 1.5rem
+      }
+
+      .show-metrics {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .pp-features {
+        grid-template-columns: 1fr
+      }
+
+      .phone-stage {
+        flex-direction: column;
+        padding: 1.25rem .75rem .25rem
+      }
+
+      .phone {
+        width: 200px
+      }
+
+      .phone-thumbs {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center
+      }
+
+      .arch-block {
+        padding: 1.25rem
+      }
+
+      .arch-lane {
+        grid-template-columns: 1fr
+      }
+
+      .gallery-tabs {
+        grid-template-columns: repeat(auto-fit, minmax(72px, 1fr))
+      }
+
+      .lightbox {
+        padding: 1rem
+      }
+
+      .lb-close {
+        top: .6rem;
+        right: .6rem
+      }
+    }
   </style>
 </head>
 
 <body>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <nav>
     <a class="logo" href="#"><span>// </span>KSekati</a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#architecture">Architecture</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -1774,24 +3256,24 @@
         <div class="hero-tag">Java Systems Developer</div>
         <h1><span class="name-first">Kamogelo</span><span class="name-last">Sekati</span></h1>
         <div class="role-line">Founder &amp; Principal Consultant @ ExceptionIO</div>
-        <p class="hero-desc">I leverage the Java ecosystem — Spring Boot, Apache Kafka, and event-driven architectures —
-          to build reliable, scalable enterprise software that drives real business outcomes.</p>
+        <p class="hero-desc">I build production point-of-sale systems end to end — Spring Boot services, MySQL schemas,
+          payment gateways, Java desktop terminals and Android tills that all work as one product.</p>
         <div class="hero-actions">
           <a class="btn-orange" href="#projects">View Projects →</a>
           <a class="btn-outline" href="#contact">Let's Talk</a>
         </div>
         <div class="stack-pills">
-          <span class="pill java">Java SE/EE</span>
-          <span class="pill spring">Spring Boot</span>
-          <span class="pill">Apache Kafka</span>
-          <span class="pill">MySQL</span>
-          <span class="pill">AWS</span>
-          <span class="pill">Docker</span>
+          <span class="pill java">Java 25</span>
+          <span class="pill spring">Spring Boot 3.5</span>
+          <span class="pill">MySQL 8</span>
+          <span class="pill">AWS S3</span>
+          <span class="pill">Java Swing</span>
+          <span class="pill">Android</span>
         </div>
       </div>
       <div class="hero-card">
         <div class="card-header">
-          <span class="card-title">ExceptionIO · Profile</span>
+          <span class="card-title">ExceptionIO · Product Suite</span>
           <div class="card-dots">
             <div class="dot r"></div>
             <div class="dot y"></div>
@@ -1809,16 +3291,16 @@
         </div>
         <div class="stat-row">
           <div class="mini-stat">
-            <div class="mini-num">3+</div>
-            <div class="mini-label">Years</div>
+            <div class="mini-num">4</div>
+            <div class="mini-label">Products</div>
           </div>
           <div class="mini-stat">
-            <div class="mini-num">4+</div>
-            <div class="mini-label">Projects</div>
+            <div class="mini-num">39</div>
+            <div class="mini-label">Migrations</div>
           </div>
           <div class="mini-stat">
-            <div class="mini-num">100%</div>
-            <div class="mini-label">Satisfaction</div>
+            <div class="mini-num">470+</div>
+            <div class="mini-label">Tests</div>
           </div>
         </div>
         <div class="cert-list">
@@ -1838,20 +3320,20 @@
   <div class="stats-bar">
     <div class="stats-inner">
       <div>
-        <div class="stat-val">3+</div>
-        <div class="stat-lbl">Years Experience</div>
+        <div class="stat-val" data-count="4">4</div>
+        <div class="stat-lbl">Products Shipped</div>
       </div>
       <div>
-        <div class="stat-val">4+</div>
-        <div class="stat-lbl">Projects Delivered</div>
+        <div class="stat-val" data-count="4">4</div>
+        <div class="stat-lbl">Platforms</div>
       </div>
       <div>
-        <div class="stat-val">100%</div>
-        <div class="stat-lbl">Client Satisfaction</div>
+        <div class="stat-val" data-count="39">39</div>
+        <div class="stat-lbl">Database Migrations</div>
       </div>
       <div>
-        <div class="stat-val">3</div>
-        <div class="stat-lbl">Certifications</div>
+        <div class="stat-val" data-count="470" data-suffix="+">470+</div>
+        <div class="stat-lbl">Automated Tests</div>
       </div>
     </div>
   </div>
@@ -1861,9 +3343,9 @@
     <div class="sec-inner">
       <div class="sec-eyebrow">Technical Skills</div>
       <h2 class="sec-title">Full-Stack Technical Expertise</h2>
-      <p class="sec-sub">End-to-end capabilities from enterprise Java backends to cloud deployment and modern frontends.
-      </p>
-      <div class="skills-grid">
+      <p class="sec-sub">From Spring Boot backends and MySQL schemas to Java desktop terminals, Android apps and
+        payment integrations.</p>
+      <div class="skills-grid reveal">
         <div class="skill-card">
           <div class="sk-head">
             <div class="sk-icon java">☕</div>
@@ -1872,113 +3354,152 @@
               <div class="sk-sub">server-side &amp; enterprise</div>
             </div>
           </div>
-          <div class="skill-item"><span class="skill-name-row">Java SE/EE</span>
+          <div class="skill-item"><span class="skill-name-row">Java 21 / 25</span>
+            <div class="bar-wrap">
+              <div class="bar-fill" style="width:95%"></div>
+            </div>
+            <div class="level-dot adv"></div>
+          </div>
+          <div class="skill-item"><span class="skill-name-row">Spring Boot 3.5</span>
+            <div class="bar-wrap">
+              <div class="bar-fill" style="width:95%"></div>
+            </div>
+            <div class="level-dot adv"></div>
+          </div>
+          <div class="skill-item"><span class="skill-name-row">Spring Security + JWT</span>
             <div class="bar-wrap">
               <div class="bar-fill" style="width:90%"></div>
             </div>
             <div class="level-dot adv"></div>
           </div>
-          <div class="skill-item"><span class="skill-name-row">Spring Boot</span>
+          <div class="skill-item"><span class="skill-name-row">Spring Data JPA / Hibernate</span>
             <div class="bar-wrap">
               <div class="bar-fill" style="width:90%"></div>
             </div>
             <div class="level-dot adv"></div>
           </div>
-          <div class="skill-item"><span class="skill-name-row">Spring Data JPA</span>
+          <div class="skill-item"><span class="skill-name-row">Flyway migrations</span>
             <div class="bar-wrap">
-              <div class="bar-fill" style="width:90%"></div>
+              <div class="bar-fill" style="width:85%"></div>
             </div>
             <div class="level-dot adv"></div>
-          </div>
-          <div class="skill-item"><span class="skill-name-row">Apache Kafka</span>
-            <div class="bar-wrap">
-              <div class="bar-fill" style="width:70%"></div>
-            </div>
-            <div class="level-dot mid"></div>
-          </div>
-          <div class="skill-item"><span class="skill-name-row">Spring Security</span>
-            <div class="bar-wrap">
-              <div class="bar-fill" style="width:70%"></div>
-            </div>
-            <div class="level-dot mid"></div>
           </div>
         </div>
         <div class="skill-card">
           <div class="sk-head">
             <div class="sk-icon frontend">&#60;/&#62;</div>
             <div>
-              <div class="sk-title">Frontend Development</div>
-              <div class="sk-sub">UI &amp; client-side technologies</div>
+              <div class="sk-title">Client Applications</div>
+              <div class="sk-sub">web, desktop &amp; mobile</div>
             </div>
           </div>
-          <div class="skill-item"><span class="skill-name-row">HTML5</span>
+          <div class="skill-item"><span class="skill-name-row">Thymeleaf</span>
             <div class="bar-wrap">
               <div class="bar-fill spring" style="width:90%"></div>
             </div>
             <div class="level-dot adv"></div>
           </div>
-          <div class="skill-item"><span class="skill-name-row">CSS3</span>
+          <div class="skill-item"><span class="skill-name-row">Java Swing / FlatLaf</span>
             <div class="bar-wrap">
               <div class="bar-fill spring" style="width:90%"></div>
             </div>
             <div class="level-dot adv"></div>
           </div>
-          <div class="skill-item"><span class="skill-name-row">JavaScript</span>
+          <div class="skill-item"><span class="skill-name-row">Android SDK (Java)</span>
             <div class="bar-wrap">
-              <div class="bar-fill spring" style="width:70%"></div>
+              <div class="bar-fill spring" style="width:80%"></div>
             </div>
             <div class="level-dot mid"></div>
           </div>
-          <div class="skill-item"><span class="skill-name-row">React</span>
+          <div class="skill-item"><span class="skill-name-row">JavaScript (ES6+)</span>
             <div class="bar-wrap">
-              <div class="bar-fill spring" style="width:70%"></div>
+              <div class="bar-fill spring" style="width:80%"></div>
             </div>
             <div class="level-dot mid"></div>
           </div>
-          <div class="skill-item"><span class="skill-name-row">Responsive Design</span>
+          <div class="skill-item"><span class="skill-name-row">Responsive HTML / CSS</span>
             <div class="bar-wrap">
-              <div class="bar-fill spring" style="width:70%"></div>
+              <div class="bar-fill spring" style="width:90%"></div>
             </div>
-            <div class="level-dot mid"></div>
+            <div class="level-dot adv"></div>
           </div>
         </div>
         <div class="skill-card">
           <div class="sk-head">
             <div class="sk-icon infra">⚙</div>
             <div>
-              <div class="sk-title">Database &amp; DevOps</div>
+              <div class="sk-title">Data, Cloud &amp; Delivery</div>
               <div class="sk-sub">data &amp; deployment infrastructure</div>
             </div>
           </div>
-          <div class="skill-item"><span class="skill-name-row">SQL &amp; MySQL</span>
+          <div class="skill-item"><span class="skill-name-row">MySQL 8</span>
             <div class="bar-wrap">
               <div class="bar-fill blue" style="width:90%"></div>
             </div>
             <div class="level-dot adv"></div>
           </div>
-          <div class="skill-item"><span class="skill-name-row">REST APIs</span>
+          <div class="skill-item"><span class="skill-name-row">REST API design</span>
             <div class="bar-wrap">
-              <div class="bar-fill blue" style="width:80%"></div>
+              <div class="bar-fill blue" style="width:90%"></div>
             </div>
             <div class="level-dot adv"></div>
           </div>
-          <div class="skill-item"><span class="skill-name-row">AWS</span>
+          <div class="skill-item"><span class="skill-name-row">AWS S3</span>
             <div class="bar-wrap">
-              <div class="bar-fill blue" style="width:70%"></div>
+              <div class="bar-fill blue" style="width:80%"></div>
             </div>
             <div class="level-dot mid"></div>
           </div>
           <div class="skill-item"><span class="skill-name-row">Maven / Gradle</span>
             <div class="bar-wrap">
-              <div class="bar-fill blue" style="width:70%"></div>
+              <div class="bar-fill blue" style="width:85%"></div>
+            </div>
+            <div class="level-dot adv"></div>
+          </div>
+          <div class="skill-item"><span class="skill-name-row">GitHub Actions CI/CD</span>
+            <div class="bar-wrap">
+              <div class="bar-fill blue" style="width:75%"></div>
             </div>
             <div class="level-dot mid"></div>
           </div>
-          <div class="skill-item"><span class="skill-name-row">Docker</span>
-            <div class="bar-wrap">
-              <div class="bar-fill blue" style="width:50%"></div>
+        </div>
+        <div class="skill-card">
+          <div class="sk-head">
+            <div class="sk-icon" style="background:rgba(250,204,21,.1);color:#facc15">⛨</div>
+            <div>
+              <div class="sk-title">Payments, Messaging &amp; Security</div>
+              <div class="sk-sub">integrations &amp; trust</div>
             </div>
-            <div class="level-dot bas"></div>
+          </div>
+          <div class="skill-item"><span class="skill-name-row">PayFast</span>
+            <div class="bar-wrap">
+              <div class="bar-fill" style="width:90%"></div>
+            </div>
+            <div class="level-dot adv"></div>
+          </div>
+          <div class="skill-item"><span class="skill-name-row">SnapScan &amp; iKhokha</span>
+            <div class="bar-wrap">
+              <div class="bar-fill" style="width:85%"></div>
+            </div>
+            <div class="level-dot adv"></div>
+          </div>
+          <div class="skill-item"><span class="skill-name-row">WhatsApp Cloud API</span>
+            <div class="bar-wrap">
+              <div class="bar-fill" style="width:80%"></div>
+            </div>
+            <div class="level-dot mid"></div>
+          </div>
+          <div class="skill-item"><span class="skill-name-row">TOTP MFA &amp; JWT</span>
+            <div class="bar-wrap">
+              <div class="bar-fill" style="width:85%"></div>
+            </div>
+            <div class="level-dot adv"></div>
+          </div>
+          <div class="skill-item"><span class="skill-name-row">OpenPDF reporting</span>
+            <div class="bar-wrap">
+              <div class="bar-fill" style="width:80%"></div>
+            </div>
+            <div class="level-dot mid"></div>
           </div>
         </div>
       </div>
@@ -1986,102 +3507,556 @@
   </section>
 
   <!-- PROJECTS -->
-  <section id="projects" style="background:var(--bg)">
+  <section id="projects" class="projects-section">
     <div class="sec-inner">
-      <div class="sec-eyebrow">Portfolio</div>
-      <h2 class="sec-title">Real-World Solutions</h2>
-      <p class="sec-sub">Practical applications of full-stack Java expertise — built for scale and maintainability.</p>
-      <div class="proj-list">
-
-        <!-- PROJECT 1 -->
-        <div class="proj-card">
-          <div class="proj-img-wrap">
-            <div class="img-placeholder pos">
-              <div class="img-placeholder-icon">🖥</div>
-              <div class="img-placeholder-text">Loading product preview…</div>
-            </div>
-            <img src="./ProjectImages/mainView3.png"
-              alt="SpazaPOS point-of-sale dashboard for wholesalers and retail shops" loading="lazy"
-              onerror="this.style.display='none'"
-              onload="this.classList.add('loaded');this.previousElementSibling.style.display='none'">
-            <div class="img-overlay-badge">Live Product · POS</div>
+      <div class="reveal">
+        <div class="sec-eyebrow">Portfolio</div>
+        <div class="section-head">
+          <div>
+            <h2 class="sec-title">One product suite. Four surfaces.</h2>
+            <p class="sec-sub">I designed and built MySpazaPOS end to end — a Spring Boot control plane, two Java
+              desktop terminals, an Android till and every integration that holds them together.</p>
           </div>
-          <div class="proj-body">
-            <div>
-              <div class="proj-badge">Spaza · Retail · POS</div>
-              <div class="proj-title">SpazaPOS</div>
-              <p class="proj-desc">A real-world retail operating system built for wholesalers, spaza shops, and small
-                businesses. It combines a Java Spring Boot backend, a responsive web interface, desktop POS workflows,
-                Android app support, and PayFast payment integration for seamless sales, inventory, and checkout
-                management.</p>
-              <div class="feat-label">Key Features</div>
-              <div class="features">
-                <span class="feat">Barcode Checkout</span>
-                <span class="feat">Inventory Control</span>
-                <span class="feat">PayFast Payments</span>
-                <span class="feat">Desktop POS</span>
-                <span class="feat">Android Sync</span>
-                <span class="feat">Supplier & Stock Tracking</span>
+        </div>
+      </div>
+
+      <div class="suite-strip reveal" data-delay="60">
+        <div class="suite-item">
+          <div class="suite-k">04</div>
+          <div class="suite-v">Shipped surfaces</div>
+        </div>
+        <div class="suite-item">
+          <div class="suite-k">01</div>
+          <div class="suite-v">Authoritative backend</div>
+        </div>
+        <div class="suite-item">
+          <div class="suite-k">39</div>
+          <div class="suite-v">Schema migrations</div>
+        </div>
+        <div class="suite-item">
+          <div class="suite-k">470+</div>
+          <div class="suite-v">Automated tests</div>
+        </div>
+      </div>
+
+      <!-- FEATURED: HUB -->
+      <article class="showcase reveal" id="case-hub">
+        <div class="showcase-visual">
+          <div class="browser-frame tilt">
+            <div class="browser-bar">
+              <div class="b-dots" aria-hidden="true">
+                <span class="b-dot r"></span><span class="b-dot y"></span><span class="b-dot g"></span>
               </div>
-              <div class="tech-row">
-                <span class="t-tag java">Java</span>
-                <span class="t-tag spring">Spring Boot</span>
-                <span class="t-tag db">HTML</span>
-                <span class="t-tag db">CSS</span>
-                <span class="t-tag kafka">PayFast</span>
-                <span class="t-tag kafka">Android</span>
-              </div>
+              <div class="browser-url">myspazapos.co.za/dashboard</div>
+              <span class="b-live"><i></i>LIVE</span>
             </div>
-            <div class="proj-actions">
-              <a class="p-btn primary" href="https://myspazapos.co.za" target="_blank" rel="noopener noreferrer">Visit
-                Live Site →</a>
+            <div class="gallery" data-gallery="hub">
+              <img class="is-active" src="./ProjectImages/hub/dashboard.webp" alt="MySpazaPOS Hub dashboard with revenue, stock value and sales chart"
+                data-lightbox data-caption="Shop dashboard — takings, restock cost, gross profit, low-stock list and the revenue-versus-restock chart."
+                loading="eager" decoding="async">
+              <img src="./ProjectImages/hub/inventory.webp" alt="MySpazaPOS Hub inventory management screen"
+                data-lightbox data-caption="Inventory — a barcoded catalogue with cost-aware stock value, search, category filters and inline editing."
+                loading="eager" decoding="async">
+              <img src="./ProjectImages/hub/sales.webp" alt="MySpazaPOS Hub sales management screen with live transactions"
+                data-lightbox data-caption="Sales — cash, card, SnapScan and iKhokha receipts with live daily, weekly and monthly totals."
+                loading="eager" decoding="async">
+              <img src="./ProjectImages/hub/reports.webp" alt="MySpazaPOS Hub business reports screen"
+                data-lightbox data-caption="Reports — period-scoped business and stock reports, exported to PDF, CSV or email."
+                loading="eager" decoding="async">
+              <img src="./ProjectImages/hub/team.webp" alt="MySpazaPOS Hub team management screen"
+                data-lightbox data-caption="Team — staff roles and shop access managed from the same account."
+                loading="eager" decoding="async">
+              <img src="./ProjectImages/product-site.png" alt="MySpazaPOS public product website"
+                data-lightbox data-caption="Public product site — the storefront and download portal in front of the Hub."
+                loading="eager" decoding="async">
             </div>
+          </div>
+          <div class="gallery-tabs" role="tablist" aria-label="MySpazaPOS Hub screens">
+            <button type="button" class="gallery-tab is-active" role="tab" aria-selected="true"
+              data-gallery-target="hub" data-index="0"><span class="gt-num">01</span>Dashboard</button>
+            <button type="button" class="gallery-tab" role="tab" aria-selected="false" tabindex="-1"
+              data-gallery-target="hub" data-index="1"><span class="gt-num">02</span>Inventory</button>
+            <button type="button" class="gallery-tab" role="tab" aria-selected="false" tabindex="-1"
+              data-gallery-target="hub" data-index="2"><span class="gt-num">03</span>Sales</button>
+            <button type="button" class="gallery-tab" role="tab" aria-selected="false" tabindex="-1"
+              data-gallery-target="hub" data-index="3"><span class="gt-num">04</span>Reports</button>
+            <button type="button" class="gallery-tab" role="tab" aria-selected="false" tabindex="-1"
+              data-gallery-target="hub" data-index="4"><span class="gt-num">05</span>Team</button>
+            <button type="button" class="gallery-tab" role="tab" aria-selected="false" tabindex="-1"
+              data-gallery-target="hub" data-index="5"><span class="gt-num">06</span>Product site</button>
+          </div>
+          <div class="visual-note">Real captures from the running product — click any screen to enlarge.</div>
+          <div class="float-stat fs-1" aria-hidden="true">
+            <span class="fs-val">39</span>
+            <span class="fs-lbl">Flyway migrations</span>
+          </div>
+          <div class="float-stat fs-2" aria-hidden="true">
+            <span class="fs-val">470+</span>
+            <span class="fs-lbl">automated tests</span>
           </div>
         </div>
 
-        <!-- PROJECT 2 -->
-        <div class="proj-card">
-          <div class="proj-img-wrap">
-            <div class="img-placeholder ent">
-              <div class="img-placeholder-icon">📊</div>
-              <div class="img-placeholder-text">Add image: /ProjectImages/prj1/MainView2.PNG</div>
-            </div>
-            <img src="./ProjectImages/MainView2.PNG" alt="Client Management System Dashboard" loading="lazy"
-              onerror="this.style.display='none'"
-              onload="this.classList.add('loaded');this.previousElementSibling.style.display='none'">
-            <div class="img-overlay-badge">Enterprise · Microservices</div>
+        <div class="showcase-content">
+          <div class="show-top">
+            <span class="show-badge">Flagship · SaaS platform</span>
+            <span class="show-status"><i></i>Live in production</span>
           </div>
-          <div class="proj-body">
-            <div>
-              <div class="proj-badge">Enterprise · CMS</div>
-              <div class="proj-title">Client Management System</div>
-              <p class="proj-desc">A scalable enterprise workflow automation platform with microservices architecture.
-                Implements complex business logic with JWT authentication, role-based access control, and comprehensive
-                audit trails for regulated environments.</p>
-              <div class="feat-label">Key Features</div>
-              <div class="features">
-                <span class="feat">JWT Authentication</span>
-                <span class="feat">Audit Trail</span>
-                <span class="feat">API Integration</span>
-                <span class="feat">Performance Metrics</span>
-                <span class="feat">Microservices</span>
-                <span class="feat">Scalable Architecture</span>
-              </div>
-              <div class="tech-row">
-                <span class="t-tag spring">Spring Boot</span>
-                <span class="t-tag spring">Thymeleaf</span>
-                <span class="t-tag kafka">JWT Auth</span>
-                <span class="t-tag db">AWS</span>
-                <span class="t-tag db">MySQL</span>
+          <h3 class="show-title">MySpazaPOS Hub</h3>
+          <p class="show-lede">The multi-tenant Spring Boot control plane behind every till: shop back office,
+            licensing, subscriptions, payments, stock, reporting, staff and the operator admin console.</p>
+
+          <div class="show-metrics">
+            <div class="sm-item">
+              <div class="sm-val">39</div>
+              <div class="sm-lbl">Migrations</div>
+            </div>
+            <div class="sm-item">
+              <div class="sm-val">470+</div>
+              <div class="sm-lbl">Tests</div>
+            </div>
+            <div class="sm-item">
+              <div class="sm-val">6</div>
+              <div class="sm-lbl">Integrations</div>
+            </div>
+          </div>
+
+          <div class="show-features">
+            <div class="show-feature">
+              <span class="sf-ico">▣</span>
+              <div>
+                <strong>Licensing &amp; subscriptions</strong>
+                <p>Tiered plans, lifetime licences, product-level subscriptions, grandfathering and renewal reminders.</p>
               </div>
             </div>
-            <div class="proj-actions">
-              <a class="p-btn primary" href="https://github.com/SKAMZA060/ExceptionIOCMS.git" target="_blank"
-                rel="noopener noreferrer">GitHub →</a>
+            <div class="show-feature">
+              <span class="sf-ico">◈</span>
+              <div>
+                <strong>Payments &amp; reconciliation</strong>
+                <p>PayFast checkout and subscriptions, SnapScan QR, iKhokha, signed webhooks and payment-intent matching.</p>
+              </div>
             </div>
+            <div class="show-feature">
+              <span class="sf-ico">▤</span>
+              <div>
+                <strong>Inventory &amp; recipes</strong>
+                <p>Barcode catalogue, fractional stock, cost price, stock takes, expiry dates and prepared meals built from recipes.</p>
+              </div>
+            </div>
+            <div class="show-feature">
+              <span class="sf-ico">◫</span>
+              <div>
+                <strong>Reports &amp; exports</strong>
+                <p>Branded PDF invoices and letterheads, CSV exports, email delivery and period-scoped profit and stock views.</p>
+              </div>
+            </div>
+            <div class="show-feature">
+              <span class="sf-ico">◉</span>
+              <div>
+                <strong>Operator control plane</strong>
+                <p>MRR/ARR, shop health, merchant payments, till heartbeat, hardware orders, audit log and global settings.</p>
+              </div>
+            </div>
+            <div class="show-feature">
+              <span class="sf-ico">⛨</span>
+              <div>
+                <strong>Security &amp; identity</strong>
+                <p>JWT sessions, TOTP MFA, Cloudflare Turnstile, role-based access, account status gates and CSP nonces.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-row">
+            <span class="t-tag java">Java 25</span>
+            <span class="t-tag spring">Spring Boot 3.5</span>
+            <span class="t-tag spring">Spring Security</span>
+            <span class="t-tag spring">Spring Data JPA</span>
+            <span class="t-tag db">MySQL 8</span>
+            <span class="t-tag db">Flyway</span>
+            <span class="t-tag kafka">Thymeleaf</span>
+            <span class="t-tag kafka">AWS S3</span>
+            <span class="t-tag pay">PayFast</span>
+            <span class="t-tag pay">SnapScan</span>
+            <span class="t-tag pay">iKhokha</span>
+            <span class="t-tag wa">WhatsApp API</span>
+          </div>
+
+          <div class="show-actions">
+            <a class="p-btn primary" href="https://myspazapos.co.za" target="_blank" rel="noopener noreferrer">Visit live platform →</a>
+            <a class="p-btn" href="#architecture">See the architecture</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT GRID -->
+      <div class="project-grid">
+
+        <!-- DESKTOP -->
+        <article class="proj-panel reveal">
+          <div class="pp-visual">
+            <div class="desktop-frame tilt">
+              <div class="gallery gallery--desktop" data-gallery="desktop">
+                <img class="is-active" src="./ProjectImages/desktop/activation.png"
+                  alt="MySpazaPOS desktop licence activation screen"
+                  data-lightbox data-caption="Desktop licence activation — the terminal verifies the key before the till opens."
+                  loading="eager" decoding="async">
+                <img src="./ProjectImages/desktop/shop-confirmation.png"
+                  alt="MySpazaPOS desktop shop confirmation screen"
+                  data-lightbox data-caption="Shop confirmation — the licence is checked against the owner, city, province, plan and expiry date."
+                  loading="eager" decoding="async">
+              </div>
+            </div>
+            <div class="mini-tabs" role="tablist" aria-label="Desktop licence flow screens">
+              <button type="button" class="mini-tab is-active" role="tab" aria-selected="true"
+                data-gallery-target="desktop" data-index="0">Licence key</button>
+              <button type="button" class="mini-tab" role="tab" aria-selected="false" tabindex="-1"
+                data-gallery-target="desktop" data-index="1">Shop check</button>
+            </div>
+          </div>
+          <div class="pp-body">
+            <span class="pp-tag">Windows + Linux · Java Swing</span>
+            <h3 class="pp-title">MySpazaPOS Desktop</h3>
+            <p class="pp-desc">A Java Swing point-of-sale terminal that turns the Hub catalogue into a fast counter
+              experience — scan, cart, take cash or a digital payment, print, and keep trading when the network
+              stumbles.</p>
+            <div class="pp-features">
+              <span class="pp-feature">Barcode scan &amp; search</span>
+              <span class="pp-feature">Cart, quantities &amp; totals</span>
+              <span class="pp-feature">Cash, card, SnapScan, iKhokha</span>
+              <span class="pp-feature">Receipt printing</span>
+              <span class="pp-feature">Licence activation flow</span>
+              <span class="pp-feature">Bundled Java runtime installers</span>
+            </div>
+            <div class="tech-row">
+              <span class="t-tag java">Java 21</span>
+              <span class="t-tag spring">Swing</span>
+              <span class="t-tag kafka">FlatLaf</span>
+              <span class="t-tag kafka">OkHttp</span>
+              <span class="t-tag kafka">Gson</span>
+              <span class="t-tag db">jpackage</span>
+            </div>
+            <div class="pp-actions">
+              <a class="p-btn primary" href="https://myspazapos.co.za/download" target="_blank"
+                rel="noopener noreferrer">Download installers →</a>
+              <a class="p-btn" href="#contact">Request a walkthrough</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- KOTAHUB -->
+        <article class="proj-panel reveal">
+          <div class="pp-visual pp-visual--kotahub">
+            <div class="desktop-frame tilt">
+              <div class="gallery gallery--desktop" data-gallery="kotahub">
+                <img class="is-active" src="./ProjectImages/kotahub/kitchen-terminal.png"
+                  alt="Kotahub kitchen terminal showing meal catalogue and live order queue"
+                  data-lightbox data-caption="Kotahub — one catalogue for barcoded stock and made-to-order meals, with the live order queue on the left."
+                  loading="eager" decoding="async">
+              </div>
+            </div>
+            <div class="pp-caption">Live order queue · meal catalogue</div>
+          </div>
+          <div class="pp-body">
+            <span class="pp-tag red">Food service · Kitchen terminal</span>
+            <h3 class="pp-title">Kotahub Kitchen Terminal</h3>
+            <p class="pp-desc">A dedicated food-service till for kota shops. The same catalogue holds barcoded stock and
+              made-to-order meals, so selling a kota deducts the bread, polony and chips it is built from.</p>
+            <div class="pp-features">
+              <span class="pp-feature">Prepared meals from recipes</span>
+              <span class="pp-feature">Ingredient deduction</span>
+              <span class="pp-feature">Meal pricing with cost-only recipes</span>
+              <span class="pp-feature">Live order queue &amp; status</span>
+              <span class="pp-feature">Kitchen ticket rendering</span>
+              <span class="pp-feature">One catalogue, two modes</span>
+            </div>
+            <div class="tech-row">
+              <span class="t-tag java">Java 21</span>
+              <span class="t-tag spring">Swing</span>
+              <span class="t-tag kafka">FlatLaf</span>
+              <span class="t-tag kafka">OkHttp</span>
+              <span class="t-tag kafka">Gson</span>
+              <span class="t-tag db">jpackage</span>
+            </div>
+            <div class="pp-actions">
+              <a class="p-btn primary" href="https://myspazapos.co.za/download" target="_blank"
+                rel="noopener noreferrer">Kotahub downloads →</a>
+              <a class="p-btn" href="#contact">Ask about food mode</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ANDROID -->
+        <article class="proj-panel proj-panel--wide reveal">
+          <div class="pp-visual pp-visual--android phone-stage">
+            <div class="phone tilt">
+              <div class="gallery gallery--phone" data-gallery="android">
+                <img class="is-active" src="./ProjectImages/mobile/dashboard.webp"
+                  alt="MySpazaPOS Android till dashboard"
+                  data-lightbox data-caption="Daily dashboard — takings, transaction count and the till's current state."
+                  loading="eager" decoding="async">
+                <img src="./ProjectImages/mobile/till-scan.webp"
+                  alt="MySpazaPOS Android till camera barcode scanner"
+                  data-lightbox data-caption="Scan to sale — ML Kit barcode scanning with manual entry as the fallback."
+                  loading="eager" decoding="async">
+                <img src="./ProjectImages/mobile/payment-cash.webp" alt="MySpazaPOS Android till cash payment screen"
+                  data-lightbox data-caption="Cash payment — change calculated, sale recorded, receipt ready."
+                  loading="eager" decoding="async">
+                <img src="./ProjectImages/mobile/payment-digital.webp"
+                  alt="MySpazaPOS Android till digital payment screen"
+                  data-lightbox data-caption="Digital payment — SnapScan QR and iKhokha flows on the same till."
+                  loading="eager" decoding="async">
+                <img src="./ProjectImages/mobile/sales-history.webp"
+                  alt="MySpazaPOS Android till sales history screen"
+                  data-lightbox data-caption="Sales history — past receipts stay searchable on the handset."
+                  loading="eager" decoding="async">
+                <img src="./ProjectImages/mobile/products.webp"
+                  alt="MySpazaPOS Android till product catalogue screen"
+                  data-lightbox data-caption="Products — the Hub catalogue, editable from the phone."
+                  loading="eager" decoding="async">
+              </div>
+            </div>
+            <div class="phone-thumbs" role="tablist" aria-label="Android till screens">
+              <button type="button" class="phone-thumb is-active" role="tab" aria-selected="true"
+                data-gallery-target="android" data-index="0">01 · Home</button>
+              <button type="button" class="phone-thumb" role="tab" aria-selected="false" tabindex="-1"
+                data-gallery-target="android" data-index="1">02 · Scan</button>
+              <button type="button" class="phone-thumb" role="tab" aria-selected="false" tabindex="-1"
+                data-gallery-target="android" data-index="2">03 · Cash</button>
+              <button type="button" class="phone-thumb" role="tab" aria-selected="false" tabindex="-1"
+                data-gallery-target="android" data-index="3">04 · Digital</button>
+              <button type="button" class="phone-thumb" role="tab" aria-selected="false" tabindex="-1"
+                data-gallery-target="android" data-index="4">05 · Sales</button>
+              <button type="button" class="phone-thumb" role="tab" aria-selected="false" tabindex="-1"
+                data-gallery-target="android" data-index="5">06 · Stock</button>
+            </div>
+          </div>
+          <div class="pp-body">
+            <span class="pp-tag green">Android · Mobile till</span>
+            <h3 class="pp-title">MySpazaPOS Android Till</h3>
+            <p class="pp-desc">A native Android till for phones and tablets. Camera barcode scanning, cart, cash and
+              digital payments, receipts, product management and printer setup — all on the same Hub APIs as the
+              desktop terminals.</p>
+            <div class="pp-features">
+              <span class="pp-feature">ML Kit camera scanning</span>
+              <span class="pp-feature">Manual barcode entry</span>
+              <span class="pp-feature">Cash &amp; digital payments</span>
+              <span class="pp-feature">Offline sales queue</span>
+              <span class="pp-feature">WorkManager sync</span>
+              <span class="pp-feature">Sales history &amp; receipts</span>
+              <span class="pp-feature">Bluetooth printer setup</span>
+              <span class="pp-feature">Biometric app lock</span>
+            </div>
+            <div class="tech-row">
+              <span class="t-tag java">Java</span>
+              <span class="t-tag android">Android SDK</span>
+              <span class="t-tag android">CameraX</span>
+              <span class="t-tag android">ML Kit</span>
+              <span class="t-tag kafka">Retrofit</span>
+              <span class="t-tag kafka">WorkManager</span>
+              <span class="t-tag db">Gradle</span>
+            </div>
+            <div class="pp-actions">
+              <a class="p-btn primary" href="https://myspazapos.co.za/download" target="_blank"
+                rel="noopener noreferrer">Get the Android till →</a>
+              <a class="p-btn" href="#contact">Request a demo</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CRAFT -->
+      <div class="craft-grid">
+        <div class="craft-card reveal">
+          <span class="cc-tag">This site</span>
+          <h4>KamogeloSekati.V3 Portfolio</h4>
+          <p>Hand-built with semantic HTML, modern CSS and vanilla JavaScript — no frameworks, no build step.</p>
+          <div class="tech-row">
+            <span class="t-tag java">HTML5</span>
+            <span class="t-tag spring">CSS3</span>
+            <span class="t-tag kafka">JavaScript</span>
+          </div>
+        </div>
+        <div class="craft-card reveal" data-delay="80">
+          <span class="cc-tag">Release engineering</span>
+          <h4>CI → installers → S3</h4>
+          <p>GitHub Actions builds Windows and Linux installers on clean runners and publishes versioned artifacts.</p>
+          <div class="tech-row">
+            <span class="t-tag spring">GitHub Actions</span>
+            <span class="t-tag db">AWS S3</span>
+            <span class="t-tag kafka">jpackage</span>
+          </div>
+        </div>
+        <div class="craft-card reveal" data-delay="160">
+          <span class="cc-tag">Documentation</span>
+          <h4>Product guides &amp; support</h4>
+          <p>Illustrated getting-started guides for the Hub and mobile till, with PDF exports and honest support pages.</p>
+          <div class="tech-row">
+            <span class="t-tag java">OpenPDF</span>
+            <span class="t-tag spring">HTML</span>
+            <span class="t-tag kafka">UX writing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section id="architecture" class="arch-section">
+    <div class="sec-inner">
+      <div class="reveal">
+        <div class="sec-eyebrow">System Design</div>
+        <h2 class="sec-title">One backend. Four surfaces. Zero duplicated rules.</h2>
+        <p class="sec-sub">Hub is authoritative for licensing, catalogue, sales and payments. Every client talks to the
+          same API, so a price change or a stock take lands everywhere.</p>
+      </div>
+
+      <div class="arch-block reveal">
+        <div class="arch-grid">
+          <div class="arch-lane">
+            <div class="lane-label">Client surfaces</div>
+            <div class="arch-chip">Web back office<span>Thymeleaf · Spring MVC</span></div>
+            <div class="arch-chip">Retail till<span>Java Swing · Windows / Linux</span></div>
+            <div class="arch-chip">Kitchen terminal<span>Java Swing · Kotahub</span></div>
+            <div class="arch-chip">Android till<span>Java · CameraX · ML Kit</span></div>
+          </div>
+
+          <div class="arch-hub">
+            <div class="hub-eyebrow">Single source of truth</div>
+            <div class="hub-title">MySpazaPOS Hub</div>
+            <div class="hub-sub">Spring Boot 3.5 · Java 25</div>
+            <div class="hub-tags">
+              <span class="hub-tag">REST API</span>
+              <span class="hub-tag">JWT</span>
+              <span class="hub-tag">JPA</span>
+              <span class="hub-tag">Flyway</span>
+            </div>
+          </div>
+
+          <div class="arch-lane right">
+            <div class="lane-label">Platform services</div>
+            <div class="arch-chip">MySQL 8<span>39 versioned migrations</span></div>
+            <div class="arch-chip">AWS S3<span>Product images · installers</span></div>
+            <div class="arch-chip">Payment gateways<span>PayFast · SnapScan · iKhokha</span></div>
+            <div class="arch-chip">WhatsApp Cloud API<span>Owner self-service bot</span></div>
+            <div class="arch-chip">SMTP + OpenPDF<span>Branded reports by email</span></div>
           </div>
         </div>
 
+        <div class="arch-security">
+          <span class="arch-sec-pill">Spring Security</span>
+          <span class="arch-sec-pill">JWT sessions</span>
+          <span class="arch-sec-pill">TOTP MFA</span>
+          <span class="arch-sec-pill">Turnstile</span>
+          <span class="arch-sec-pill">Role-based access</span>
+          <span class="arch-sec-pill">Audit log</span>
+          <span class="arch-sec-pill">CSP nonce</span>
+          <span class="arch-sec-pill">Secrets externalized</span>
+          <span class="arch-sec-pill">470+ tests</span>
+        </div>
+      </div>
+
+      <div class="cap-head reveal">
+        <div class="sec-eyebrow">Engineering capability</div>
+        <h3 class="sec-title" style="font-size:clamp(1.4rem,2.4vw,1.9rem)">The hard parts, solved</h3>
+        <p class="sec-sub">Eight systems that took real design decisions — not CRUD screens.</p>
+      </div>
+
+      <div class="cap-grid">
+        <div class="cap-card reveal">
+          <div class="cap-ico">▣</div>
+          <h4>Licensing &amp; subscriptions</h4>
+          <p>Tiered plans, lifetime licences, independent product subscriptions, grandfathering and renewal reminders.</p>
+        </div>
+        <div class="cap-card reveal" data-delay="60">
+          <div class="cap-ico">◈</div>
+          <h4>Payments &amp; reconciliation</h4>
+          <p>PayFast checkout, SnapScan QR, iKhokha, signed webhooks and payment-intent matching that refuses to guess.</p>
+        </div>
+        <div class="cap-card reveal" data-delay="120">
+          <div class="cap-ico">▤</div>
+          <h4>Inventory &amp; recipes</h4>
+          <p>Fractional stock, cost price, stock takes, expiry dates and prepared meals that consume real ingredients.</p>
+        </div>
+        <div class="cap-card reveal" data-delay="180">
+          <div class="cap-ico">◫</div>
+          <h4>Reports &amp; exports</h4>
+          <p>Branded PDF invoices and letterheads, CSV exports, email delivery and period-scoped profit and stock views.</p>
+        </div>
+        <div class="cap-card reveal">
+          <div class="cap-ico">⛨</div>
+          <h4>Security &amp; identity</h4>
+          <p>JWT sessions, TOTP MFA, Turnstile, role-based access, account gates, CSP nonces and externalized secrets.</p>
+        </div>
+        <div class="cap-card reveal" data-delay="60">
+          <div class="cap-ico">◉</div>
+          <h4>WhatsApp self-service</h4>
+          <p>Link a phone, confirm a secret phrase for money actions, then request sales, stock or licence PDFs by chat.</p>
+        </div>
+        <div class="cap-card reveal" data-delay="120">
+          <div class="cap-ico">⇄</div>
+          <h4>Multi-till &amp; offline</h4>
+          <p>Terminal heartbeat, version and health tracking, offline sales queue and per-tier till limits.</p>
+        </div>
+        <div class="cap-card reveal" data-delay="180">
+          <div class="cap-ico">◧</div>
+          <h4>Operator control plane</h4>
+          <p>MRR/ARR, shop health, merchant payments, hardware orders, audit log and global settings in one console.</p>
+        </div>
+      </div>
+
+      <div class="tech-marquee reveal" aria-label="Technology stack">
+        <div class="marquee-track">
+          <span class="mq-pill accent">Java 25</span>
+          <span class="mq-pill green">Spring Boot 3.5</span>
+          <span class="mq-pill">Spring Security</span>
+          <span class="mq-pill">Spring Data JPA</span>
+          <span class="mq-pill">Hibernate</span>
+          <span class="mq-pill accent">MySQL 8</span>
+          <span class="mq-pill">Flyway</span>
+          <span class="mq-pill">Maven</span>
+          <span class="mq-pill green">Thymeleaf</span>
+          <span class="mq-pill">JavaScript</span>
+          <span class="mq-pill accent">Java Swing</span>
+          <span class="mq-pill">FlatLaf</span>
+          <span class="mq-pill green">Android SDK</span>
+          <span class="mq-pill">CameraX</span>
+          <span class="mq-pill">ML Kit</span>
+          <span class="mq-pill">Gradle</span>
+          <span class="mq-pill accent">AWS S3</span>
+          <span class="mq-pill">PayFast</span>
+          <span class="mq-pill">SnapScan</span>
+          <span class="mq-pill">iKhokha</span>
+          <span class="mq-pill green">WhatsApp Cloud API</span>
+          <span class="mq-pill">OpenPDF</span>
+          <span class="mq-pill">JUnit 5</span>
+          <span class="mq-pill">Mockito</span>
+          <span class="mq-pill">GitHub Actions</span>
+          <!-- duplicate for a seamless loop -->
+          <span class="mq-pill accent">Java 25</span>
+          <span class="mq-pill green">Spring Boot 3.5</span>
+          <span class="mq-pill">Spring Security</span>
+          <span class="mq-pill">Spring Data JPA</span>
+          <span class="mq-pill">Hibernate</span>
+          <span class="mq-pill accent">MySQL 8</span>
+          <span class="mq-pill">Flyway</span>
+          <span class="mq-pill">Maven</span>
+          <span class="mq-pill green">Thymeleaf</span>
+          <span class="mq-pill">JavaScript</span>
+          <span class="mq-pill accent">Java Swing</span>
+          <span class="mq-pill">FlatLaf</span>
+          <span class="mq-pill green">Android SDK</span>
+          <span class="mq-pill">CameraX</span>
+          <span class="mq-pill">ML Kit</span>
+          <span class="mq-pill">Gradle</span>
+          <span class="mq-pill accent">AWS S3</span>
+          <span class="mq-pill">PayFast</span>
+          <span class="mq-pill">SnapScan</span>
+          <span class="mq-pill">iKhokha</span>
+          <span class="mq-pill green">WhatsApp Cloud API</span>
+          <span class="mq-pill">OpenPDF</span>
+          <span class="mq-pill">JUnit 5</span>
+          <span class="mq-pill">Mockito</span>
+          <span class="mq-pill">GitHub Actions</span>
+        </div>
       </div>
     </div>
   </section>
@@ -2090,38 +4065,38 @@
   <section class="about-bg" id="about">
     <div class="sec-inner">
       <div class="sec-eyebrow">About Me</div>
-      <h2 class="sec-title">Java Developer &amp; Tech Entrepreneur</h2>
-      <p class="sec-sub">Transforming business challenges into scalable, maintainable technical solutions.</p>
+      <h2 class="sec-title">Java Systems Developer &amp; Product Builder</h2>
+      <p class="sec-sub">Turning business problems into shipped software — from schema to till to app store.</p>
       <div class="about-grid">
         <div>
           <div class="highlight-box">
-            <p>I am a passionate Java Systems Developer with expertise in building robust, scalable enterprise
-              applications. With a Diploma in Systems Development and hands-on experience across the full software
-              stack, I deliver end-to-end solutions that drive business growth.</p>
+            <p>I am a Java Systems Developer who builds complete products, not isolated screens. MySpazaPOS is a real
+              point-of-sale suite with a Spring Boot backend, MySQL schema, payment integrations, Java desktop
+              terminals and an Android till — designed, built and maintained end to end.</p>
           </div>
           <div class="expertise-stack">
             <div class="exp-item">
               <div class="exp-icon">☕</div>
               <div>
                 <div class="exp-title">Full-Stack Java Development</div>
-                <div class="exp-desc">Proficient in Java SE/EE, Spring Boot, Spring Security, and Kafka for event-driven
-                  architectures.</div>
+                <div class="exp-desc">Java 21/25, Spring Boot 3.5, Spring Security, Spring Data JPA, Thymeleaf and
+                  versioned Flyway schemas.</div>
               </div>
             </div>
             <div class="exp-item">
               <div class="exp-icon blue">🏗</div>
               <div>
-                <div class="exp-title">System Architecture</div>
-                <div class="exp-desc">Designing scalable systems with microservices patterns, REST APIs, and
-                  cloud-native deployment on AWS.</div>
+                <div class="exp-title">Product Architecture</div>
+                <div class="exp-desc">Multi-tenant SaaS, licensing, payments, reporting, REST APIs and offline-capable
+                  desktop and Android clients.</div>
               </div>
             </div>
             <div class="exp-item">
               <div class="exp-icon green">🚀</div>
               <div>
-                <div class="exp-title">Project Leadership</div>
-                <div class="exp-desc">Leading development teams using Agile methodologies — from requirements gathering
-                  to production release.</div>
+                <div class="exp-title">End-to-End Delivery</div>
+                <div class="exp-desc">Web back office, Java Swing terminals, Android app, CI/CD, installers, user guides
+                  and production support.</div>
               </div>
             </div>
           </div>
@@ -2137,12 +4112,12 @@
               style="font-size:0.72rem;font-family:var(--mono);font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:0.6rem">
               Core Stack</div>
             <div class="tech-cloud">
-              <span class="tc-pill p">Java</span><span class="tc-pill p">Spring Boot</span><span
-                class="tc-pill p">Kafka</span>
-              <span class="tc-pill s">React</span><span class="tc-pill s">JavaScript</span><span
-                class="tc-pill s">HTML5/CSS3</span>
-              <span class="tc-pill t">MySQL</span><span class="tc-pill t">AWS</span><span
-                class="tc-pill t">Docker</span>
+              <span class="tc-pill p">Java 25</span><span class="tc-pill p">Spring Boot 3.5</span><span
+                class="tc-pill p">Spring Security</span>
+              <span class="tc-pill s">Thymeleaf</span><span class="tc-pill s">Java Swing</span><span
+                class="tc-pill s">Android</span><span class="tc-pill s">JavaScript</span>
+              <span class="tc-pill t">MySQL 8</span><span class="tc-pill t">Flyway</span><span
+                class="tc-pill t">AWS S3</span><span class="tc-pill t">PayFast</span>
             </div>
           </div>
           <div class="about-cta">
@@ -2166,16 +4141,16 @@
                 <div class="pp-stat-lbl">Years</div>
               </div>
               <div class="pp-stat">
-                <div class="pp-stat-val">4+</div>
-                <div class="pp-stat-lbl">Projects</div>
+                <div class="pp-stat-val">4</div>
+                <div class="pp-stat-lbl">Products</div>
               </div>
               <div class="pp-stat">
-                <div class="pp-stat-val">100%</div>
-                <div class="pp-stat-lbl">Satisfaction</div>
+                <div class="pp-stat-val">39</div>
+                <div class="pp-stat-lbl">Migrations</div>
               </div>
               <div class="pp-stat">
-                <div class="pp-stat-val">3</div>
-                <div class="pp-stat-lbl">Certs</div>
+                <div class="pp-stat-val">470+</div>
+                <div class="pp-stat-lbl">Tests</div>
               </div>
             </div>
             <div class="cert-section">
@@ -2307,7 +4282,7 @@
           <div class="fl-col">
             <h5>Navigation</h5>
             <a href="#home">Home</a><a href="#skills">Skills</a>
-            <a href="#projects">Projects</a><a href="#contact">Contact</a>
+            <a href="#projects">Projects</a><a href="#architecture">Architecture</a><a href="#contact">Contact</a>
           </div>
           <div class="fl-col">
             <h5>Connect</h5>
@@ -2319,13 +4294,24 @@
       </div>
       <div class="footer-bottom">
         <div class="footer-copy">© <span id="current-year"></span> Kamogelo Sekati · All rights reserved</div>
-        <div class="footer-copy">Built with Java-level precision ☕</div>
+        <div class="footer-copy">Designed &amp; built with Java-level precision ☕</div>
       </div>
     </div>
   </footer>
 
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-label="Project screenshot preview">
+    <button type="button" class="lb-close" aria-label="Close preview">✕</button>
+    <figure>
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+      <figcaption></figcaption>
+    </figure>
+  </div>
+
   <script>
     document.addEventListener('DOMContentLoaded', function () {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       // Year
       const yearEl = document.getElementById('current-year');
@@ -2334,127 +4320,364 @@
       // ── MOBILE NAV ──────────────────────────────────────
       const navToggle = document.getElementById('navToggle');
       const navLinks = document.getElementById('navLinks');
-
-      if (navToggle) {
+      if (navToggle && navLinks) {
+        const closeNav = function () {
+          navToggle.classList.remove('active');
+          navLinks.classList.remove('active');
+          navToggle.setAttribute('aria-expanded', 'false');
+        };
         navToggle.addEventListener('click', function () {
           const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-          navToggle.setAttribute('aria-expanded', !expanded);
+          navToggle.setAttribute('aria-expanded', String(!expanded));
           navToggle.classList.toggle('active');
           navLinks.classList.toggle('active');
         });
-        navLinks.querySelectorAll('a').forEach(a => {
-          a.addEventListener('click', () => {
-            navToggle.classList.remove('active');
-            navLinks.classList.remove('active');
-            navToggle.setAttribute('aria-expanded', 'false');
-          });
+        navLinks.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', closeNav);
         });
         document.addEventListener('click', function (e) {
-          if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
-            navLinks.classList.remove('active');
-            navToggle.classList.remove('active');
-            navToggle.setAttribute('aria-expanded', 'false');
-          }
+          if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) closeNav();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeNav();
         });
       }
 
-      // Active nav highlight on scroll
-      window.addEventListener('scroll', function () {
-        const sections = document.querySelectorAll('section[id]');
+      // ── SCROLL PROGRESS ─────────────────────────────────
+      const progressBar = document.getElementById('scrollProgress');
+      function updateProgress() {
+        if (!progressBar) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+        progressBar.style.transform = 'scaleX(' + ratio + ')';
+      }
+      if (progressBar) {
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        window.addEventListener('resize', updateProgress);
+        updateProgress();
+      }
+
+      // ── ACTIVE NAV ──────────────────────────────────────
+      const sections = Array.from(document.querySelectorAll('section[id]'));
+      const navAnchors = Array.from(document.querySelectorAll('.nav-links a'));
+      function syncActiveNav() {
         let current = '';
-        sections.forEach(s => { if (scrollY >= s.offsetTop - 120) current = s.id; });
-        document.querySelectorAll('.nav-links a').forEach(a => {
+        sections.forEach(function (s) {
+          if (window.scrollY >= s.offsetTop - 140) current = s.id;
+        });
+        navAnchors.forEach(function (a) {
           a.classList.toggle('active', a.getAttribute('href') === '#' + current);
         });
-      });
+      }
+      if (sections.length) {
+        window.addEventListener('scroll', syncActiveNav, { passive: true });
+        syncActiveNav();
+      }
 
       // ── CONTACT FORM ───────────────────────────────────
       const contactForm = document.getElementById('contactForm');
-      const successMsg = document.getElementById('successMessage');
-      const submitBtn = document.getElementById('submitBtn');
-      const buttonText = submitBtn.querySelector('.button-text');
-      const loadingSpinner = submitBtn.querySelector('.loading-spinner');
+      if (contactForm) {
+        const successMsg = document.getElementById('successMessage');
+        const submitBtn = document.getElementById('submitBtn');
+        const buttonText = submitBtn ? submitBtn.querySelector('.button-text') : null;
+        const loadingSpinner = submitBtn ? submitBtn.querySelector('.loading-spinner') : null;
 
-      const patterns = {
-        firstName: /^[A-Za-z]{2,30}$/,
-        lastName: /^[A-Za-z]{2,30}$/,
-        email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-        phone: /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/,
-        message: /^.{10,2000}$/
-      };
-      const messages = {
-        firstName: 'Please enter a valid first name (2–30 letters)',
-        lastName: 'Please enter a valid last name (2–30 letters)',
-        email: 'Please enter a valid email address',
-        phone: 'Please enter a valid phone number',
-        message: 'Message must be between 10 and 2000 characters'
-      };
+        const patterns = {
+          firstName: /^[A-Za-z]{2,30}$/,
+          lastName: /^[A-Za-z]{2,30}$/,
+          email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+          phone: /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/,
+          message: /^.{10,2000}$/
+        };
+        const messages = {
+          firstName: 'Please enter a valid first name (2–30 letters)',
+          lastName: 'Please enter a valid last name (2–30 letters)',
+          email: 'Please enter a valid email address',
+          phone: 'Please enter a valid phone number',
+          message: 'Message must be between 10 and 2000 characters'
+        };
 
-      function showError(input, msg) {
-        const grp = input.closest('.form-group');
-        const err = grp.querySelector('.error-message');
-        if (err) { err.textContent = msg; err.style.display = 'block'; }
-        input.style.borderColor = '#f87171';
-      }
-      function clearError(input) {
-        const grp = input.closest('.form-group');
-        const err = grp && grp.querySelector('.error-message');
-        if (err) { err.textContent = ''; err.style.display = 'none'; }
-        input.style.borderColor = '';
-      }
-      function validateField(field) {
-        const val = field.value.trim();
-        const name = field.name;
-        if (field.hasAttribute('required') && !val) { showError(field, 'This field is required'); return false; }
-        if (val && patterns[name] && !patterns[name].test(val)) { showError(field, messages[name]); return false; }
-        clearError(field); return true;
-      }
-      function validateForm() {
-        let ok = true;
-        contactForm.querySelectorAll('[required]').forEach(f => { if (!validateField(f)) ok = false; });
-        return ok;
-      }
+        function showError(input, msg) {
+          const grp = input.closest('.form-group');
+          const err = grp ? grp.querySelector('.error-message') : null;
+          if (err) { err.textContent = msg; err.style.display = 'block'; }
+          input.style.borderColor = '#f87171';
+        }
+        function clearError(input) {
+          const grp = input.closest('.form-group');
+          const err = grp ? grp.querySelector('.error-message') : null;
+          if (err) { err.textContent = ''; err.style.display = 'none'; }
+          input.style.borderColor = '';
+        }
+        function validateField(field) {
+          const val = field.value.trim();
+          const name = field.name;
+          if (field.hasAttribute('required') && !val) {
+            showError(field, 'This field is required');
+            return false;
+          }
+          if (val && patterns[name] && !patterns[name].test(val)) {
+            showError(field, messages[name]);
+            return false;
+          }
+          clearError(field);
+          return true;
+        }
+        function validateForm() {
+          let ok = true;
+          contactForm.querySelectorAll('[required]').forEach(function (f) {
+            if (!validateField(f)) ok = false;
+          });
+          return ok;
+        }
+        function showLoading() {
+          if (buttonText) buttonText.style.display = 'none';
+          if (loadingSpinner) loadingSpinner.style.display = 'inline-flex';
+          if (submitBtn) submitBtn.disabled = true;
+        }
+        function hideLoading() {
+          if (buttonText) buttonText.style.display = '';
+          if (loadingSpinner) loadingSpinner.style.display = 'none';
+          if (submitBtn) submitBtn.disabled = false;
+        }
+        function showSuccess() {
+          if (!successMsg) return;
+          contactForm.style.display = 'none';
+          successMsg.style.display = 'block';
+          setTimeout(function () {
+            successMsg.style.display = 'none';
+            contactForm.style.display = 'block';
+          }, 10000);
+        }
 
-      function showLoading() { buttonText.style.display = 'none'; loadingSpinner.style.display = 'inline-flex'; submitBtn.disabled = true; }
-      function hideLoading() { buttonText.style.display = ''; loadingSpinner.style.display = 'none'; submitBtn.disabled = false; }
+        contactForm.querySelectorAll('input,textarea').forEach(function (input) {
+          input.addEventListener('blur', function () { validateField(input); });
+          input.addEventListener('input', function () { clearError(input); });
+        });
 
-      function showSuccess() {
-        contactForm.style.display = 'none';
-        successMsg.style.display = 'block';
-        setTimeout(() => { successMsg.style.display = 'none'; contactForm.style.display = 'block'; }, 10000);
-      }
+        const phoneInput = document.getElementById('phone');
+        if (phoneInput) {
+          phoneInput.addEventListener('input', function (e) {
+            let v = e.target.value.replace(/\D/g, '');
+            if (v.length > 0) v = '(' + v;
+            if (v.length > 4) v = v.slice(0, 4) + ') ' + v.slice(4);
+            if (v.length > 9) v = v.slice(0, 9) + '-' + v.slice(9, 13);
+            e.target.value = v;
+          });
+        }
 
-      function formatName(n) { return n.trim().charAt(0).toUpperCase() + n.trim().slice(1).toLowerCase(); }
-
-      // Real-time validation
-      contactForm.querySelectorAll('input,textarea').forEach(input => {
-        input.addEventListener('blur', () => validateField(input));
-        input.addEventListener('input', () => clearError(input));
-      });
-
-      // Phone formatting
-      const phoneInput = document.getElementById('phone');
-      if (phoneInput) {
-        phoneInput.addEventListener('input', function (e) {
-          let v = e.target.value.replace(/\D/g, '');
-          if (v.length > 0) v = '(' + v;
-          if (v.length > 4) v = v.slice(0, 4) + ') ' + v.slice(4);
-          if (v.length > 9) v = v.slice(0, 9) + '-' + v.slice(9, 13);
-          e.target.value = v;
+        contactForm.addEventListener('submit', function (e) {
+          if (!validateForm()) {
+            e.preventDefault();
+            return;
+          }
+          showLoading();
+          showSuccess();
+          contactForm.reset();
+          hideLoading();
         });
       }
 
-      // Submit
-      contactForm.addEventListener('submit', function (e) {
-        if (!validateForm()) {
-          e.preventDefault();
+      // ── SCROLL REVEAL ──────────────────────────────────
+      const revealEls = Array.from(document.querySelectorAll('.reveal'));
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            const delay = parseInt(entry.target.dataset.delay || '0', 10);
+            if (delay) entry.target.style.transitionDelay = delay + 'ms';
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        revealEls.forEach(function (el) { revealObserver.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('in'); });
+      }
+
+      // ── COUNTERS ───────────────────────────────────────
+      const counters = Array.from(document.querySelectorAll('[data-count]'));
+      function animateCounter(el) {
+        const target = Number(el.dataset.count);
+        if (!Number.isFinite(target)) return;
+        const suffix = el.dataset.suffix || '';
+        if (prefersReducedMotion) {
+          el.textContent = String(target) + suffix;
           return;
         }
-        showLoading();
-        showSuccess();
-        contactForm.reset();
-        hideLoading();
+        const duration = 1300;
+        const start = performance.now();
+        el.textContent = '0' + suffix;
+        function frame(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = String(Math.round(target * eased)) + suffix;
+          if (progress < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+      if (counters.length) {
+        if ('IntersectionObserver' in window) {
+          const counterObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              animateCounter(entry.target);
+              observer.unobserve(entry.target);
+            });
+          }, { threshold: 0.6 });
+          counters.forEach(function (el) { counterObserver.observe(el); });
+        } else {
+          counters.forEach(animateCounter);
+        }
+      }
+
+      // ── INTERACTIVE GALLERIES ──────────────────────────
+      const galleries = new Map();
+      document.querySelectorAll('[data-gallery]').forEach(function (gallery) {
+        const name = gallery.dataset.gallery;
+        const shots = Array.from(gallery.querySelectorAll('img'));
+        const tabs = Array.from(document.querySelectorAll('[data-gallery-target="' + name + '"]'));
+        if (!shots.length) return;
+
+        const state = { index: 0, shots: shots, tabs: tabs };
+        function activate(index) {
+          const next = Math.max(0, Math.min(index, shots.length - 1));
+          state.index = next;
+          shots.forEach(function (img, i) {
+            const active = i === next;
+            img.classList.toggle('is-active', active);
+            img.setAttribute('aria-hidden', String(!active));
+            img.tabIndex = active ? 0 : -1;
+          });
+          tabs.forEach(function (tab, i) {
+            const active = i === next;
+            tab.classList.toggle('is-active', active);
+            tab.setAttribute('aria-selected', String(active));
+            tab.tabIndex = active ? 0 : -1;
+          });
+        }
+        state.activate = activate;
+
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { activate(i); });
+          tab.addEventListener('keydown', function (e) {
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+            e.preventDefault();
+            const direction = e.key === 'ArrowRight' ? 1 : -1;
+            const next = (i + direction + tabs.length) % tabs.length;
+            activate(next);
+            tabs[next].focus();
+          });
+        });
+
+        galleries.set(name, state);
+        activate(0);
       });
+
+      // Auto-advance the phone gallery until the visitor takes control.
+      const phoneGallery = galleries.get('android');
+      if (phoneGallery && !prefersReducedMotion) {
+        let timer = null;
+        let userInteracted = false;
+        function stopAuto() {
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+          }
+        }
+        function startAuto() {
+          if (userInteracted) return;
+          stopAuto();
+          timer = setInterval(function () {
+            phoneGallery.activate((phoneGallery.index + 1) % phoneGallery.shots.length);
+          }, 4200);
+        }
+        const host = phoneGallery.shots[0].closest('.proj-panel');
+        if (host) {
+          const takeControl = function () {
+            userInteracted = true;
+            stopAuto();
+          };
+          host.addEventListener('pointerdown', takeControl);
+          host.addEventListener('click', takeControl);
+          host.addEventListener('keydown', takeControl);
+          host.addEventListener('mouseenter', stopAuto);
+          host.addEventListener('mouseleave', startAuto);
+          host.addEventListener('focusin', stopAuto);
+          host.addEventListener('focusout', startAuto);
+        }
+        startAuto();
+      }
+
+      // ── LIGHTBOX ───────────────────────────────────────
+      const lightbox = document.getElementById('lightbox');
+      if (lightbox) {
+        const lbImage = lightbox.querySelector('img');
+        const lbCaption = lightbox.querySelector('figcaption');
+        const lbClose = lightbox.querySelector('.lb-close');
+        let lastTrigger = null;
+
+        function openLightbox(trigger) {
+          lbImage.src = trigger.currentSrc || trigger.src;
+          lbImage.alt = trigger.alt || 'Project screenshot';
+          lbCaption.textContent = trigger.dataset.caption || trigger.alt || '';
+          lightbox.classList.add('open');
+          lightbox.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('no-scroll');
+          lastTrigger = trigger;
+          lbClose.focus();
+        }
+        function closeLightbox() {
+          lightbox.classList.remove('open');
+          lightbox.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('no-scroll');
+          if (lastTrigger) lastTrigger.focus();
+        }
+
+        document.querySelectorAll('img[data-lightbox]').forEach(function (img) {
+          img.setAttribute('role', 'button');
+          img.setAttribute('aria-label', 'Open larger preview: ' + (img.alt || 'project screenshot'));
+          img.addEventListener('click', function () { openLightbox(img); });
+          img.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLightbox(img);
+            }
+          });
+        });
+
+        lbClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+        });
+      }
+
+      // ── SUBTLE TILT ────────────────────────────────────
+      if (!prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.tilt').forEach(function (el) {
+          let raf = null;
+          function onMove(e) {
+            const rect = el.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width - 0.5;
+            const py = (e.clientY - rect.top) / rect.height - 0.5;
+            if (raf) cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(function () {
+              el.style.transform = 'perspective(1000px) rotateX(' + (-py * 4).toFixed(2) +
+                'deg) rotateY(' + (px * 5).toFixed(2) + 'deg)';
+            });
+          }
+          function resetTilt() {
+            if (raf) cancelAnimationFrame(raf);
+            el.style.transform = '';
+          }
+          el.addEventListener('pointermove', onMove);
+          el.addEventListener('pointerleave', resetTilt);
+          el.addEventListener('blur', resetTilt);
+        });
+      }
     });
   </script>
 </body>
